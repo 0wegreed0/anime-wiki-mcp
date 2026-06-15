@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c \"echo '[$(date +\"%Y-%m-%d %H:%M:%S\")] File modified: $CLAUDE_TOOL_INPUT_FILE_PATH' >> wiki/edit-log.txt 2>/dev/null || true\""
+          }
+        ]
+      }
+    ]
+  }
+}
